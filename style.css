@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+/* #heding{
+    height: 200px;
+    width: 300px;
+    text-size-adjust: calc();
+    display: flex;
+    justify-content: center;
+} */
+h1{
+    color: transparent;
+    background-image: url("https://i.pinimg.com/originals/84/80/f5/8480f56ae4b1663bf0d9587be3992e20.gif");
+    background-size: cover;
+    background-clip: text;
+}
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    transition: background 1s ease-in-out;
+}
+
+@keyframes rotateSun {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes swayCloud {
+    0% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    100% {
+        transform: translateX(-5px);
+    }
+}
+
+@keyframes bounceRain {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+@keyframes driftBg {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 100% 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulseIcon {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.weather-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.search-box {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px 0 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.search-box button {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+.search-box button:active {
+    transform: scale(0.95);
+}
+
+.weather-icon {
+    font-size: 60px;
+    margin: 15px 0;
+    display: inline-block;
+}
+
+.weather-icon.pulse {
+    animation: pulseIcon 2s infinite ease-in-out;
+}
+
+.icon-sun {
+    animation: rotateSun 10s linear infinite;
+}
+
+.icon-cloud {
+    animation: swayCloud 3s ease-in-out infinite;
+}
+
+.icon-rain {
+    animation: bounceRain 0.8s ease-in-out infinite;
+}
+
+/* Background Weather Effects */
+.bg-clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: url('https://www.transparenttextures.com/patterns/clouds.png');
+    animation: driftBg 60s linear infinite;
+    opacity: 0.3;
+}
+
+.bg-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: url('https://www.transparenttextures.com/patterns/puddles.png');
+    animation: driftBg 10s linear infinite;
+    opacity: 0.2;
+}
+
+/* Falling Particles */
+.particle {
+    position: fixed;
+    top: -30px;
+    z-index: 100;
+    pointer-events: none;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(720deg) translateX(50px);
+        opacity: 0.2;
+    }
+}
+
+.quote-container {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 15px;
+    background: linear-gradient(-45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    background-size: 400% 400%;
+    animation: gradientMove 3s ease infinite;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.quote-container::before,
+.quote-container::after {
+    content: "✨";
+    position: absolute;
+    font-size: 12px;
+    animation: sparkle 2s infinite ease-in-out;
+}
+
+.quote-container::before {
+    top: 5px;
+    left: 5px;
+}
+
+.quote-container::after {
+    bottom: 5px;
+    right: 5px;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.quote {
+    font-size: 16px;
+    font-style: italic;
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.4;
+    z-index: 1;
+    position: relative;
+}
+
+.temp {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.details {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.loading {
+    display: none;
+    margin: 20px 0;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #fff;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    animation: spin 1s linear infinite;
+}
+
+.error {
+    color: #ff4d4d;
+    margin-top: 10px;
+    display: none;
+    font-weight: bold;
+    animation: fadeInScale 0.3s ease;
+}
+
+.animate-pop {
+    animation: fadeInScale 0.5s ease forwards;
+}
+
+/* Responsive */
+@media(max-width:400px) {
+    .weather-card {
+        width: 90%;
+    }
+}

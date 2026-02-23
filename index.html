@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather  </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- <div>
+<h2 id="heding">Weather</h2> -->
+
+    <div class="weather-card">
+        <h1>Mr Pravat</h1>
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button onclick="getWeather()">🔍</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching weather...</p>
+        </div>
+        <div class="error" id="error">City not found</div>
+
+        <h2 id="cityName"></h2>
+        <div class="weather-icon" id="icon">☀️</div>
+        <div class="temp" id="temperature"></div>
+        <div id="condition"></div>
+
+        <div class="details">
+            <p id="humidity"></p>
+            <p id="wind"></p>
+        </div>
+        <div class="quote-container">
+            <p id="quote" class="quote"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script> 
+</body>
+
+</html>
