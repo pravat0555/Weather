@@ -80,11 +80,11 @@ async function getWeather() {
 
         // Get weather
         const weatherRes = await fetch(
-            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&hourly=relativehumidity_2m`
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`
         );
         const weatherData = await weatherRes.json();
 
-        const weather = weatherData.current_weather;
+        const weather = weatherData.current;
 
         // Apply animations for text elements
         const elementsToAnimate = [cityName, condition, humidity, wind, quote];
@@ -95,34 +95,34 @@ async function getWeather() {
         });
 
         // Update quote
-        displayQuote(weather.weathercode);
+        displayQuote(weather.weather_code);
 
         // Temperature Count-Up Animation
-        const targetTemp = Math.round(weather.temperature);
+        const targetTemp = Math.round(weather.temperature_2m);
         animateValue(temperature, parseInt(temperature.textContent) || 0, targetTemp, 1000);
 
         cityName.textContent = `${name}, ${country}`;
-        condition.textContent = getWeatherText(weather.weathercode);
-        humidity.textContent = "Humidity: " + weatherData.hourly.relativehumidity_2m[0] + "%";
-        wind.textContent = "Wind: " + weather.windspeed + " km/h";
-
+        condition.textContent = getWeatherText(weather.weather_code);
+        humidity.textContent = "Humidity: " + weather.relative_humidity_2m + "%";
+        wind.textContent = "Wind: " + weather.wind_speed_10m + " km/h";
+        console.log(weather.weather_code);
         // Icon Animation Logic
-        icon.textContent = getWeatherIcon(weather.weathercode);
+        icon.textContent = getWeatherIcon(weather.weather_code);
         icon.className = 'weather-icon pulse animate-pop'; // Reset classes
-        if (weather.weathercode === 0) icon.classList.add('icon-sun');
-        else if (weather.weathercode <= 3) icon.classList.add('icon-cloud');
-        else if (weather.weathercode <= 67) icon.classList.add('icon-rain');
+        if (weather.weather_code === 0) icon.classList.add('icon-sun');
+        else if (weather.weather_code <= 3) icon.classList.add('icon-cloud');
+        else if (weather.weather_code <= 67) icon.classList.add('icon-rain');
 
         // Lightning flash
-        if (weather.weathercode >= 80) {
+        if (weather.weather_code >= 80) {
             const card = document.querySelector('.weather-card');
             card.classList.remove('lightning-bolt');
             void card.offsetWidth;
             card.classList.add('lightning-bolt');
         }
 
-        updateBackgroundEffects(weather.weathercode);
-        changeBackground(weather.weathercode);
+        updateBackgroundEffects(weather.weather_code);
+        changeBackground(weather.weather_code);
 
         loading.style.display = "none";
     }
@@ -139,7 +139,7 @@ function showError(message) {
 
 function getWeatherText(code) {
     if (code === 0) return "Clear Sky";
-    if (code <= 3) return "Cloudy";
+    if (code <= 3) return "Partly Cloudy";
     if (code <= 67) return "Rainy";
     if (code <= 77) return "Snow";
     return "Stormy";

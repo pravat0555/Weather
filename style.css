@@ -4,6 +4,7 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
+
 /* #heding{
     height: 200px;
     width: 300px;
@@ -11,12 +12,13 @@
     display: flex;
     justify-content: center;
 } */
-h1{
+/* h1 {
     color: transparent;
     background-image: url("https://i.pinimg.com/originals/84/80/f5/8480f56ae4b1663bf0d9587be3992e20.gif");
     background-size: cover;
     background-clip: text;
-}
+} */
+
 body {
     height: 100vh;
     display: flex;
